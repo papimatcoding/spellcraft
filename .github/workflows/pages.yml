@@ -38,3 +38,14 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v5
         id: deployment
+  public-duel:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node build.cjs
+      - run: npm install --ignore-scripts --no-save --no-audit peer@1.0.2 peerjs@1.5.5 playwright-core@1.55.0
+      - run: node webrtc.cjs
+        env:
+          SPELLCRAFT_SITE: https://papimatcoding.github.io/spellcraft/

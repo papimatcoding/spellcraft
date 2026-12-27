@@ -1,3 +1,5 @@
+const kits=['02','03','12','13','23','01']
+let loadout=0
 let mode='',g=null,me=0,keys={},taps={},muted=false,audioCtx,acc=0,last=performance.now(),heard=0,seenRound=0
 function audio(){
  if(!window.AudioContext)return
@@ -29,14 +31,20 @@ function exit(reason){
  if(reason)show('<h2>Conexión interrumpida</h2><p>'+reason+'</p>')
 }
 function resetLab(index){
- g=spawn();g.t=1;g.players[0].z=7;g.players[1].z=-3
- const key=['02','03','12','13','23','01'][index]
+ g=spawn();g.t=1;g.players[0].z=index===5?1:7;g.players[1].z=-3
+ const key=kits[index]
  g.players[0].m=[+key[0],+key[1]]
  yaw=0;heard=0
 }
 function start(next){
  mode=next;g=spawn();keys={};taps={};acc=0;heard=0;seenRound=0;free=false
  pitch=.26;yaw=me?PI:0;zoom=8
+ if(next!=='lab'){
+  g.kits=[loadout,2]
+  if(next==='p2p'){g.kits[me]=loadout;g.kits[1-me]=rivalKit}
+  g.kits=g.kits.map(n=>kits[n])
+  g.players.forEach((p,i)=>p.m=Array.from(g.kits[i],Number))
+ }
  if(mode==='lab')resetLab(0)
  $('panel').close();$('home').hidden=true;$('exit').hidden=false
  sound(530);last=performance.now()
@@ -57,6 +65,12 @@ $('help').onclick=()=>show(`<h2>Duelo en la ciudadela</h2>
 <p><strong>Clic izquierdo / J</strong> encadena tres golpes. Desde arriba, golpea al caer para estrellarte contra el suelo. <strong>Clic derecho / K</strong> lanza al rival y rompe su defensa. <strong>Ctrl / L</strong> bloquea. Si lo pulsas justo al recibir el impacto, aturdes al atacante.</p>
 <p><strong>Q y E</strong> lanzan los elementos. <strong>R</strong> los fusiona. <strong>F</strong> junto a un cristal sustituye el primer elemento y mueve el segundo a Q.</p>
 <details><summary>Las seis fusiones</summary>${['02','03','12','13','23','01'].map((k,i)=>'<p><strong>'+(i+1)+' · '+fusions[k][0]+'</strong><br>'+schools[k[0]]+' + '+schools[k[1]]+' · '+fusions[k][1]+'</p>').join('')}</details>`)
+$('equip').onclick=()=>{
+ show('<h2>Fusión inicial</h2><p>Elige tu pareja de elementos para cada ronda. Los altares te permiten cambiarla durante el duelo.</p><div class="loadouts">'+kits.map((k,i)=>'<button data-kit="'+i+'">'+fusions[k][0]+'<small>'+schools[k[0]]+' + '+schools[k[1]]+'</small>'+fusions[k][1]+'</button>').join('')+'</div>')
+ document.querySelectorAll('[data-kit]').forEach(btn=>btn.onclick=()=>{
+  loadout=+btn.dataset.kit;$('equip').textContent='✧　'+fusions[kits[loadout]][0];$('panel').close()
+ })
+}
 $('host').onclick=()=>room(true);$('join').onclick=()=>room(false)
 $('back').onclick=$('exit').onclick=()=>exit()
 $('panel').oncancel=e=>{e.preventDefault();exit()}
@@ -114,8 +128,9 @@ function simulation(){
   acc+=dt
   while(acc>=1/60){
    let other=mode==='bot'?cpu(g):mode==='local'?input(true):mode==='p2p'&&now-remoteAt<450?remote:{}
-   if(mode==='lab'){g.t=1;for(const p of g.players)p.h=120;g.players[0].cd.r=min(g.players[0].cd.r,3.4)}
+   if(mode==='lab'){g.t=1;for(const p of g.players)if(!p.h)p.h=120;g.players[0].cd.r=min(g.players[0].cd.r,3.4)}
    step(g,[k,other])
+   if(mode==='lab'&&g.end){g.end=0;g.score=[0,0];g.players[1].h=120}
    if(k.jump){delete taps.Space;k.jump=false}
    if(other.jump){delete taps.Enter;other.jump=false}
    acc-=1/60

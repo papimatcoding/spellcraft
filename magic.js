@@ -50,7 +50,12 @@ function mage(p,i,show=false){
    const tip=plus(v,[0,.27,0]);gem(tip,.165,orb,.29)
    ring(tip,.26,.042,gold,PI/2,a+T,TAU,12);light(tip,.63,orb)
   }
-  if(reach)ring(hand,.63,.1,cream,.52,a,PI*1.56)
+  if(reach){
+   const f=clamp(1-p.lock/(p.chain===2?.41:.22),0,1)
+   const slash=pos(0,1.22,.58)
+   for(let j=0;j<3;j++)ring(slash,1.73-j*.13,.09,j?gold:cream,s*.39,a+PI+s*(f-.5)*2,PI*1.31,26)
+   light(hand,1.13,gold)
+  }
  }
  tube(pos(0,1.46,0),pos(0,1.98,0),.32,.37,'#1c1738',12)
  for(const s of [-1,1])gem(pos(s*.14,1.69,.303),.054,'#fffaae',.115)
@@ -110,7 +115,10 @@ function visuals(g){
   if(type.length===1){
    const tail=k=>[x-sin(a)*k,y-o.dy*k/o.v,z+cos(a)*k]
    light(P,1.8,c)
-   if(type==='2')spark(tail(5),P,c,.16)
+   if(type==='2'){
+    spark(tail(5),P,c,.16)
+    for(const s of [-1,1])spark(tail(3.8),plus(P,[s*.46,.46*s,0]),'#fff3fc',.046)
+   }
    else if(type==='3')for(let j=0;j<5;j++)ring(tail(j*.52),1.38-j*.25,.135,mint,PI/2,a+sin(T+j)*.2)
    else if(type==='1'){tube(tail(1.7),P,.03,.32,c,5);tube(P,tail(-.72),.32,0,cream,5)}
    else{
@@ -133,6 +141,10 @@ function visuals(g){
     }
    }
   }else if(type==='03'){
+   for(let j=0;j<40;j++){
+    const u=j/40,a=u*18-t*12,r=1.1+u*3
+    gem([x+sin(a)*r,y+7*u,z+cos(a)*r],.12,j%3?cream:gold,.34,4)
+   }
    for(let j=0;j<17;j++){const v=j/17;ring([x,y+v*7,z],1+v*3,.4,j%3?c:gold,.17,t*11+j*.48,PI*1.55,24)}
    light([x,y+3,z],5,c)
   }else if(type==='01'){
@@ -150,6 +162,14 @@ function visuals(g){
   const t=f.t/f.life,r=f.size*(.16+.84*sqrt(t)),P=[f.x,f.y+.25,f.z],col=f.color
   if(f.label)texts.push([plus(P,[0,2.8+t*1.6,0]),f.label,col,1-t*t])
   ring(P,r,(1-t)*.18,col)
+  if(f.type==='burst'&&f.size>=4.5){
+   for(let j=0;j<12;j++){
+    const a=TAU*j/12,d=r*(.75+.28*sin(7*j))
+    const q=plus(P,[sin(a)*d,12*t*(1-t)*(.7+.4*cos(j)),cos(a)*d])
+    gem(q,.47*(1-t),j%2?indigo:col,.78*(1-t),5)
+   }
+   ring(plus(P,[0,.67,0]),r*1.45,.3*(1-t),cream)
+  }
   if(f.type==='ring')continue
   if(f.type==='cast'){sigil(P,r,col,T*4);continue}
   light(plus(P,[0,1,0]),r*1.65,col,(1-t)*.86)

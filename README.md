@@ -4,13 +4,13 @@ Duelo 3D para navegador de escritorio. Abre index.html en Chrome o Edge con WebG
 
 ## Controles
 
-WASD para moverte, espacio dos veces para saltar, Shift para esquivar, Tab para cambiar de cámara y rueda para acercarla. Clic izquierdo o J encadena golpes y permite caer en picado. Clic derecho o K lanza al rival. Ctrl o L bloquea y permite hacer parry. Q y E lanzan hechizos. R combina tus dos elementos. F junto a un altar cambia la pareja. Esc vuelve al menú. Gana tres rondas y pulsa Enter para la revancha.
+El botón central inferior del menú elige tu fusión inicial. WASD para moverte, espacio dos veces para saltar, Shift para esquivar, Tab para cambiar de cámara y rueda para acercarla. Clic izquierdo o J encadena golpes y permite caer en picado. Clic derecho o K lanza al rival. Ctrl o L bloquea y permite hacer parry. Q y E lanzan hechizos. R combina tus dos elementos. F junto a un altar cambia la pareja. Esc vuelve al menú. Gana tres rondas y pulsa Enter para la revancha.
 
 ## Red
 
 El anfitrión crea una sala y comparte el código de seis caracteres o un enlace de invitación. El invitado debe pulsar Conectar. Ambas pestañas deben permanecer activas. La simulación del anfitrión corre a 60 pasos por segundo. El invitado interpola los estados recibidos. Si falla el servicio de salas, ambos jugadores pueden escoger el intercambio manual de invitación y respuesta.
 
-El modo por código carga PeerJS 1.5.5 desde jsDelivr o unpkg y usa PeerServer Cloud. El modo manual usa STUN de Google y Cloudflare. Comparte las invitaciones solo con personas de confianza. Los navegadores pueden intercambiar direcciones IP. No hay un TURN propio ni garantías para NAT restrictivo. La prueba de CI usa un PeerServer local y dos clientes Chromium sobre WebRTC real. No prueba dos proveedores de Internet distintos.
+El modo por código carga PeerJS 1.5.5 desde jsDelivr o unpkg y usa PeerServer Cloud. El modo manual usa STUN de Google y Cloudflare. Comparte las invitaciones solo con personas de confianza. Los navegadores pueden intercambiar direcciones IP. No hay un TURN propio ni garantías para NAT restrictivo. La CI prueba dos clientes de Chrome con un PeerServer local, y repite el duelo en la URL publicada usando el servicio público. Ambos clientes comparten una máquina. Esto no prueba dos proveedores de Internet distintos.
 
 ## Desarrollo
 

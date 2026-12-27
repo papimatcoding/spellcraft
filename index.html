@@ -23,6 +23,7 @@ dialog::backdrop{background:#121127b8}h2{margin:0 0 16px;font:700 29px Georgia,s
 input,textarea{width:100%;user-select:text}input,output{letter-spacing:.22em;text-transform:uppercase;text-align:center;font-size:23px}
 output{display:block;color:#ffcf74;font-size:32px;font-weight:800}
 textarea{font:12px monospace}details{margin-top:15px}#exit{position:fixed;bottom:15px;right:15px}#problem{position:fixed;top:15vh;left:8vw} [hidden]{display:none!important}
+.loadouts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}.loadouts button{text-align:left;padding:.8em}.loadouts small{display:block;letter-spacing:0;font-size:13px;margin:6px 0}
 @media(max-height:630px){button{padding:.52em}nav{margin-top:3vh;gap:6px}#home{padding:3vh 5vw}}
 @media(max-aspect-ratio:1/1){nav{width:85vw}h1{font-size:15vw}footer small{display:none}#home{background:#17133466}}
 </style>
@@ -38,7 +39,7 @@ textarea{font:12px monospace}details{margin-top:15px}#exit{position:fixed;bottom
 <button id="bot"><b>◎</b>Duelo contra bot</button>
 <button id="lab"><b>✧</b>Laboratorio de magia</button>
 </nav></main>
-<footer><div class="row"><button id="help" class="flat">Cómo jugar</button><button id="local" class="flat">Dos en este PC</button></div><small>01　 /　 CIUDADELA ÁUREA</small></footer>
+<footer><div class="row"><button id="help" class="flat">Cómo jugar</button><button id="equip" class="flat">✧　Juicio solar</button><button id="local" class="flat">Dos en este PC</button></div><small>01　 /　 CIUDADELA ÁUREA</small></footer>
 </section>
 <button id="exit" class="flat" hidden>Salir · Esc</button>
 <dialog id="panel"><div id="body"></div><p id="msg" role="status"></p><button class="flat" id="back">Volver</button></dialog>

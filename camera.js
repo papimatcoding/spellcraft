@@ -130,5 +130,13 @@ function draw(g,me,mode,dt){
   gem(q,.025,cream,.07,4)
  }
  render(city);effects()
+ if(g&&shake>.05){
+  ctx.fillStyle='rgba(255,235,174,'+min(.19,shake)+')';ctx.fillRect(0,0,W,H)
+  const wave=shake*1.6
+  for(let i=0;i<36;i++){
+   const a=TAU*i/36,r=1-wave*(1+.5*sin(i*7)),x=cos(a)*W*.72,y=sin(a)*H*.72
+   ctx.fillStyle='#fff5c88c';ctx.beginPath();ctx.moveTo(W/2+x,H/2+y);ctx.lineTo(W/2+x*r,H/2+y*r);ctx.lineTo(W/2+x+8,H/2+y+11);ctx.fill()
+  }
+ }
  if(g)interfaceHUD(g,me,mode)
 }

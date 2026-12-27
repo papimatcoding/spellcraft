@@ -36,7 +36,7 @@ function blocked(p,y){
 }
 const schools=['Ascuas','Escarcha','Trueno','Viento'],tints=['#ff713d','#68edff','#de99ff','#70ffbc']
 const fusions={
- '01':['Eclipse de vapor','Una esfera te protege de proyectiles y estalla al disiparse.'],
+ '01':['Eclipse de vapor','Acércate al rival. Tu escudo absorbe proyectiles y estalla a los 3 s.'],
  '02':['Juicio solar','Marca al rival. Un meteorito desciende y deja un cráter ardiente.'],
  '03':['Tifón de ceniza','Un torbellino avanza, arrastra al rival y lo lanza por los aires.'],
  '12':['Catedral de hielo','Púas de hielo encierran al rival antes de una descarga. Salta para escapar.'],
@@ -73,7 +73,7 @@ function spell(g,i,type,p,duration,c,a=0,speed=0){
 function cast(g,i,key,a){
  const p=g.players[i],b=g.players[1-i],ult=key==='r'
  const type=ult?fusion(p):String(p.m[key==='q'?0:1]),c=tints[Number(type[0])]
- p.cd[key]=ult?10:[1.65,3,2.4,2.8][+type];p.lock=ult?.48:.26;p.cast=key
+ p.a=a;p.cd[key]=ult?10:[1.65,3,2.4,2.8][+type];p.lock=ult?.48:.26;p.cast=key
  event(g,p,'cast',c,ult?3:1.6,ult?fusions[type][0]:'',ult?.85:.34)
  const target={x:b.x,z:b.z,y:ground(b,b.y+.3)}
  if(type.length===1){
@@ -113,7 +113,7 @@ function advanceSpell(g,o,dt){
   const fire=type==='02',trigger=fire?1.12:1.25
   if(!fire&&o.t>.42&&o.t<trigger&&d<4&&b.y<o.y+1.3&&!b.dodge){b.x=mix(b.x,o.x,.05);b.z=mix(b.z,o.z,.05)}
   if(o.t>=trigger&&!o.fired){
-   o.fired=true;event(g,o,'burst',c,6,'',.78);wreck(g,o,6)
+   o.fired=true;o.hit=.52;event(g,o,'burst',c,6,'',.78);wreck(g,o,6)
    if(d<5.4&&abs(b.y-o.y)<(fire?6:1.65))strike(g,i,o,fire?33:30,fire?24:6,fire?15:9,c,fire?.35:.85)
   }else if(fire&&o.fired&&d<4.8&&!o.hit&&abs(b.y-o.y)<1.2){o.hit=.48;strike(g,i,o,4,1,1,c,0)}
  }else if(type==='01'){
@@ -123,7 +123,7 @@ function advanceSpell(g,o,dt){
   if(!o.hit){o.hit=.32;strike(g,i,p,6,3,9,c)}
   b.vx=(o.x-b.x)*6;b.vz=(o.z-b.z)*6
  }else if(type==='13'){
-  p.vx=sin(o.a)*32;p.vz=-cos(o.a)*32;p.dodge=.06
+  p.vx=sin(o.a)*32;p.vz=-cos(o.a)*32;p.dodge=.06;p.lock=.08;p.cast='dash'
   if(!o.hit&&dist(p,b)<4&&abs(p.y-b.y)<4){o.hit=1;strike(g,i,p,26,38,12,c)}
   wreck(g,p,3)
  }else if(type==='23'&&o.t>=(o.count||0)*.32&&(!o.count||o.count<3)){
@@ -217,7 +217,10 @@ function step(g,keys,dt=1/60){
  g.fx=g.fx.filter(f=>(f.t+=dt)<f.life)
  if(g.end){
   if(g.score[g.win]>=3)return
-  if((g.end-=dt)<=0)Object.assign(g,spawn(g.score,g.round+1))
+  if((g.end-=dt)<=0){
+   Object.assign(g,spawn(g.score,g.round+1))
+   if(g.kits)g.players.forEach((p,i)=>p.m=Array.from(g.kits[i],Number))
+  }
   return
  }
  g.t+=dt;if(g.t<0)return

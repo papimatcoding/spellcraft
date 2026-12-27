@@ -8,6 +8,7 @@ for(const type of Object.keys(fusions)){
  a.m=Array.from(type,Number)
  cast(g,0,'r',0)
  tick(g,210)
+ if(type==='02')assert.ok(b.z < -3,'meteor impact should displace the target')
  assert.ok(b.h<120,type+' must damage a stationary target')
  console.log(type,fusions[type][0],Math.round(120-b.h))
 }

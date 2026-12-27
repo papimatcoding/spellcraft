@@ -1,6 +1,6 @@
 // The host is authoritative. Messages carry no code or user-supplied markup.
 const protocol='sc3-1',alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-let generation=0,peer,rtc,channel,watchdog,transmit,remote={},remoteAt=0,ping=0,lastSent=0,lastPing=0,lastSeen=0,seq=0,lastSeq=-1,previous=null,snapshotAt=0
+let rivalKit=2,generation=0,peer,rtc,channel,watchdog,transmit,remote={},remoteAt=0,ping=0,lastSent=0,lastPing=0,lastSeen=0,seq=0,lastSeq=-1,previous=null,snapshotAt=0
 function disconnect(){
  generation++;clearTimeout(watchdog);transmit=null
  channel?.close();peer?.destroy();rtc?.close()
@@ -35,7 +35,7 @@ function bind(ch,native,id){
   if(!current()||opened)return
   opened=true;note('Canal abierto. Sincronizando…')
   timeout(id,12000,'El rival no confirmó la partida. Usad la misma versión.')
-  send({kind:'hello',v:protocol,side:me})
+  send({kind:'hello',v:protocol,side:me,kit:loadout})
  }
  const receive=raw=>{
   if(!current())return
@@ -47,7 +47,7 @@ function bind(ch,native,id){
     if(!opened)open()
     if(!playing){
      playing=true;clearTimeout(watchdog);lastSeen=lastPing=now;lastSent=0
-     transmit=send;start('p2p')
+     rivalKit=Number.isInteger(m.kit)&&m.kit>=0&&m.kit<6?m.kit:2;transmit=send;start('p2p')
     }
     return
    }
