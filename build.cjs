@@ -1,0 +1,5 @@
+const fs=require('node:fs')
+const src=fs.readFileSync('index.html','utf8')
+const single=src.replace(/<script src="([a-z]+\.js)"><\/script>/g,(_,name)=>'<script>\n'+fs.readFileSync(name,'utf8')+'\n</script>')
+fs.mkdirSync('dist',{recursive:true})
+fs.writeFileSync('dist/index.html',single)

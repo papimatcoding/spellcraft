@@ -1,0 +1,40 @@
+name: Spellcraft Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: spellcraft-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node test.cjs && node build.cjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  webrtc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node build.cjs
+      - run: npm install --ignore-scripts --no-save --no-audit peer@1.0.2 peerjs@1.5.5 playwright-core@1.55.0
+      - run: node webrtc.cjs
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

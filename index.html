@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spellcraft · Las islas del ocaso</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#1a2038;color:#fff4db;font:16px 'Segoe UI',system-ui,sans-serif;user-select:none}canvas,#home{position:fixed;inset:0;width:100%;height:100%}#hud{pointer-events:none}
+#home{background:linear-gradient(90deg,#12132df2,#171536b8 30%,transparent 65%),linear-gradient(0deg,#1815308a,transparent 23%);padding:5vh 6vw;display:flex;flex-direction:column;justify-content:space-between}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+small,.tag{font-weight:800;letter-spacing:.23em;font-size:12px;color:#ffe0a2;text-shadow:0 2px 6px #161135}
+h1{font:italic 400 min(8.7vw,13vh)/1 Impact,'Arial Narrow',sans-serif;letter-spacing:-.02em;transform:skew(-4deg);margin:0 0 .11em -.04em;color:#ffefc7;text-shadow:0 4px #d56241,0 7px #39214d}
+.tag{letter-spacing:.52em;font-size:clamp(11px,1.1vw,20px)}
+nav{margin-top:5vh;display:grid;gap:10px;width:min(34vw,420px)}
+button,input,textarea{color:inherit;background:#161532d9;border:1px solid #fff3cc60;border-radius:6px;padding:.85em 1.15em;font:inherit;outline-offset:3px}
+button{cursor:pointer;font-weight:700;transition:.16s}button:hover{border-color:#ffebb7;filter:brightness(1.17);transform:translateY(-2px)}
+nav button{display:flex;align-items:center;gap:18px;font-size:clamp(15px,2.1vh,21px);text-align:left}
+nav button:after{content:'›';margin-left:auto}nav b{font-size:1.35em;width:1em;text-align:center;line-height:1}
+.gold{background:linear-gradient(120deg,#ffdf81,#ffad55);border-color:#fff6bc;color:#292137;box-shadow:0 3px #a75230}
+.flat{font-size:14px;padding:.72em 1.1em;background:#16153299}
+dialog,#problem{background:#191834fa;color:inherit;border:1px solid #ae95b9;border-radius:14px;max-height:90vh;width:min(540px,94vw);padding:26px}
+dialog::backdrop{background:#121127b8}h2{margin:0 0 16px;font:700 29px Georgia,serif}p{line-height:1.5;color:#e3def3}strong,#msg,summary{color:#ffdc91}summary{cursor:pointer}
+input,textarea{width:100%;user-select:text}input,output{letter-spacing:.22em;text-transform:uppercase;text-align:center;font-size:23px}
+output{display:block;color:#ffcf74;font-size:32px;font-weight:800}
+textarea{font:12px monospace}details{margin-top:15px}#exit{position:fixed;bottom:15px;right:15px}#problem{position:fixed;top:15vh;left:8vw} [hidden]{display:none!important}
+@media(max-height:630px){button{padding:.52em}nav{margin-top:3vh;gap:6px}#home{padding:3vh 5vw}}
+@media(max-aspect-ratio:1/1){nav{width:85vw}h1{font-size:15vw}footer small{display:none}#home{background:#17133466}}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas><canvas id="hud"></canvas>
+<section id="home">
+<header><small>✦　 DUELOS DE MAGOS　 /　 1 VS 1</small><button class="flat" id="sound">♫　Sonido sí</button></header>
+<main><h1>SPELLCRAFT</h1><div class="tag">LAS ISLAS DEL OCASO</div>
+<nav>
+<button class="gold" id="host"><b>⚔</b>Crear sala</button>
+<button id="join"><b>⌁</b>Unirme con código</button>
+<button id="bot"><b>◎</b>Duelo contra bot</button>
+<button id="lab"><b>✧</b>Laboratorio de magia</button>
+</nav></main>
+<footer><div class="row"><button id="help" class="flat">Cómo jugar</button><button id="local" class="flat">Dos en este PC</button></div><small>01　 /　 CIUDADELA ÁUREA</small></footer>
+</section>
+<button id="exit" class="flat" hidden>Salir · Esc</button>
+<dialog id="panel"><div id="body"></div><p id="msg" role="status"></p><button class="flat" id="back">Volver</button></dialog>
+<div id="problem" hidden>Activa la aceleración gráfica y WebGL 2 en un navegador de escritorio para jugar.</div>
+<script src="world.js"></script>
+<script src="engine.js"></script>
+<script src="city.js"></script>
+<script src="magic.js"></script>
+<script src="camera.js"></script>
+<script src="net.js"></script>
+<script src="game.js"></script>
+</body></html>
