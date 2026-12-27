@@ -47,6 +47,7 @@ function start(next){
  }
  if(mode==='lab')resetLab(0)
  $('panel').close();$('home').hidden=true;$('exit').hidden=false
+ $('exit').classList.toggle('shared',next==='local')
  sound(530);last=performance.now()
 }
 $('sound').onclick=()=>{audio();muted=!muted;$('sound').textContent='♫　Sonido '+(muted?'no':'sí');sound(450)}
@@ -64,7 +65,7 @@ $('help').onclick=()=>show(`<h2>Duelo en la ciudadela</h2>
 <p><strong>WASD</strong> moverte · <strong>Espacio ×2</strong> doble salto · <strong>Shift</strong> esquiva. Usa los círculos turquesa para impulsarte. <strong>Tab</strong> alterna entre fijar al rival y cámara libre con ratón. Rueda para acercar la cámara.</p>
 <p><strong>Clic izquierdo / J</strong> encadena tres golpes. Desde arriba, golpea al caer para estrellarte contra el suelo. <strong>Clic derecho / K</strong> lanza al rival y rompe su defensa. <strong>Ctrl / L</strong> bloquea. Si lo pulsas justo al recibir el impacto, aturdes al atacante.</p>
 <p><strong>Q y E</strong> lanzan los elementos. <strong>R</strong> los fusiona. <strong>F</strong> junto a un cristal sustituye el primer elemento y mueve el segundo a Q.</p>
-<details><summary>Las seis fusiones</summary>${['02','03','12','13','23','01'].map((k,i)=>'<p><strong>'+(i+1)+' · '+fusions[k][0]+'</strong><br>'+schools[k[0]]+' + '+schools[k[1]]+' · '+fusions[k][1]+'</p>').join('')}</details>`)
+<details><summary>Las seis fusiones</summary>${['02','03','12','13','23','01'].map((k,i)=>'<p><strong>'+(i+1)+' · '+fusions[k][0]+'</strong><br>'+schools[k[0]]+' + '+schools[k[1]]+' · '+fusions[k][1]+'</p>').join('')}</details>${location.hostname==='papimatcoding.github.io'?'<p><a style="color:#ffdc91" href="./index.html" download="Spellcraft-3D.html">Descargar el juego en HTML</a></p>':''}`);
 $('equip').onclick=()=>{
  show('<h2>Fusión inicial</h2><p>Elige tu pareja de elementos para cada ronda. Los altares te permiten cambiarla durante el duelo.</p><div class="loadouts">'+kits.map((k,i)=>'<button data-kit="'+i+'">'+fusions[k][0]+'<small>'+schools[k[0]]+' + '+schools[k[1]]+'</small>'+fusions[k][1]+'</button>').join('')+'</div>')
  document.querySelectorAll('[data-kit]').forEach(btn=>btn.onclick=()=>{

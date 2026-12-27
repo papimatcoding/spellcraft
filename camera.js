@@ -65,7 +65,7 @@ function interfaceHUD(g,me,mode){
  if(mode==='p2p')label('P2P   '+ping+' ms',w/2,83,12,mint)
  if(local){
   for(const [i,a] of g.players.entries()){
-   const x=i?w-215:215;rect(x-188,h-69,376,59,'#161631e6')
+   const x=i?w-204:204;rect(x-188,h-69,376,59,'#161631e6')
    label((i?'U  ':'Q  ')+schools[a.m[0]]+'    '+(i?'I  ':'E  ')+schools[a.m[1]]+'    '+(i?'O  ':'R  ')+(a.cd.r?a.cd.r.toFixed(1):fusions[fusion(a)][0]),x,h-45,14)
    label(i?'J golpe · K agarre · L defensa · P altar':'C golpe · V agarre · X defensa · F altar',x,h-22,13,cream)
   }
@@ -120,7 +120,7 @@ function draw(g,me,mode,dt){
  }else{
   const p=g.players[me],b=g.players[1-me]
   if(mode==='local'){
-   const mid=mul(plus(position(p),position(b)),.5),d=max(10,dist(p,b)*.72+6)
+   const mid=mul(plus(position(p),position(b)),.5),d=max(12,dist(p,b)*.98+6)
    camera(plus(mid,[0,d,d*.48]),mid)
   }else follow(p,b,dt)
   visuals(g)
